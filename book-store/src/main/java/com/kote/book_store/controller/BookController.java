@@ -26,6 +26,11 @@ public class BookController {
         this.bookService=bookService;
      }
 
+     @GetMapping("/welcome")
+     public ResponseEntity<String> welcome() {
+         return new ResponseEntity<>("Welcome to Book Store Application", HttpStatus.OK);
+     }
+
     @GetMapping("/{bookId}")
     public ResponseEntity<BookDto> getBook(@PathVariable String bookId) {
         BookDto bookDto=bookService.getBook(bookId);
